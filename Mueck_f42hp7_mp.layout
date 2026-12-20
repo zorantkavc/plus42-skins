@@ -28,8 +28,9 @@
 Note:    Requires Free42 ≥ 3.5.3
 
 Skin:    0,0,1072,1638                   # Display TL to Keyboard BR
-Display: 8, 073 8.05 10.0 bbc5a1 000000  # Default 2-line Free42 display only
-#Display: 8, 073 8.05 12.3 bbc5a1 000000  # Default 2-line Free42 display only
+Display: 8, 110 8.05 10.0 bbc5a1 000000  # Default 2-line Free42 display only
+#1 Display: 8, 073 8.05 10.0 bbc5a1 000000  # Default 2-line Free42 display only
+#org Display: 8, 073 8.05 12.3 bbc5a1 000000  # Default 2-line Free42 display only
 # Annunciator rectangles are designed to be abutted
 #              Display_Region  TL_Icon
 #              TLx,TLy,W,  H 
@@ -59,8 +60,9 @@ Annunciator: 7 416,008,088,048 676,076 # RAD
 #                       MUST be below the displayed annunciator origin. 
 
 # "font" size (max number of visible rows before the display stretches in Plus42)
- DisplaySize: 22, 2 73 10.0     # 2 rows on portrait (default)
-#DisplaySize: 22, 2 73 12.3     # 2 rows on portrait (default)
+DisplaySize: 22, 2 110 10.0     # 2 rows on portrait (default)
+#1 DisplaySize: 22, 2 73 10.0     # 2 rows on portrait (default)
+#org DisplaySize: 22, 2 73 12.3     # 2 rows on portrait (default)
 #DisplaySize: 22, 3 64 12.3     # 3 rows on standard 2-row landscape (default)
 #DisplaySize: 22, 4 60  9.4     # 4 rows on standard 2-row landscape
 #DisplaySize: 22, 4 66 14.7     # 4 rows on extended 3-row landscape
