@@ -1,0 +1,479 @@
+# 2026.1105: Mueck_f42hp7_[d,m]p.layout
+# 1072x1638 Free42 7-Row Portrait HP-Layout skin - mick.mueck@mac.com
+
+# With thanks to Thomas Okken, Andrew Happ, Jerrod Hofferth and Andrew Novinc :-)
+# If you want to use the desktop version of this skin then use Plus42 - it's free!
+
+# Do NOT press the top row of keys to access a displayed menu button! 
+# A menu button is selected ONLY by touching it ON THE DISPLAY ITSELF.
+
+# A rectangle is specified as: TL_X-coord, TL_Y-coord, width, height 
+# Button icon rectangle includes the shift-text for a more realistic press "animation"
+
+# Small buttons:   176 x 176 with a pitch of 176
+# Big buttons:     212 x 176 with a pitch of 212
+# Row pitch:       176
+# Annunciators:    64 pixels tall (48 pixel icons with 8 blank pixels above & below)
+
+# Display:	TL_X-coord, TL_Y-coord X-mag Y-mag background_color foreground_color
+#			Does NOT include the annunciator area!
+#
+# NOTE: TL_Y-coord & Y-mag are ONLY used when the number of rows=2
+#       TL_Y-coord MUST be below the annunciators
+#       For rows>2 Top_Y-coord & PixelScaleY in the DisplaySize line are used
+# NOTE: When rows=2 the data is TOP justified, when rows>2 it's BOTTOM justified
+# NOTE: Set TL_Y-coord to move the top justified data down so that the bottom of 
+#       the display menu boxes is the same as for when rows>2
+
+Note:    Requires Free42 ≥ 3.5.3
+
+Skin:    0,0,1072,1638                   # Display TL to Keyboard BR
+Display: 8, 073 8.05 12.3 bbc5a1 000000  # Default 2-line Free42 display only
+# Annunciator rectangles are designed to be abutted
+#              Display_Region  TL_Icon
+#              TLx,TLy,W,  H 
+Annunciator: 1 000,008,080,048 260,076 # Scroll Up-Down
+Annunciator: 2 080,008,096,048 340,076 # Shift
+Annunciator: 3 176,008,120,048 436,076 # Printing
+Annunciator: 4 296,008,080,048 556,076 # Busy
+Annunciator: 5 664,008,016,048 924,076 # Battery (dummy blank icon at end)
+Annunciator: 6 376,008,040,048 636,076 # G
+Annunciator: 7 416,008,088,048 676,076 # RAD
+#Annunciator: 8 504,008,088,048 764,076 # POLAR (I live in hope...)
+
+# -------------------------------------------------------------------------------------
+# Ignored by Free42 and only recognized by Plus42 when #Rows > NumRows
+# -------------------------------------------------------------------------------------
+
+# DisplaySize: NumCols, NumRows Top_Y-coord PixelScaleY MaxRows
+#          Top_Y-coord: Should ideally be 8 pixels below the annunciators (i.e. y=64)
+#          MaxRows:     The max number of rows Plus42 will grow the display to 
+#          PixelScaleY: Used instead of Free42's Y-mag for rows>2
+#                       Scales the row font size with a top-left origin
+#          NumCols:     Increasing this:
+#                       1. Scales the display down with a bottom-left origin.
+#                       2. Doesn't change the display menu button's bottom position.
+#                       3. Allows space are more rows.
+# DisplayExpansionZone: MUST NOT overlap a button or it also grows the button!
+#                       MUST be below the displayed annunciator origin. 
+
+# "font" size (max number of visible rows before the display stretches in Plus42)
+ DisplaySize: 22, 2 73 12.3     # 2 rows on portrait (default)
+#DisplaySize: 22, 3 64 12.3     # 3 rows on standard 2-row landscape (default)
+#DisplaySize: 22, 4 60  9.4     # 4 rows on standard 2-row landscape
+#DisplaySize: 22, 4 66 14.7     # 4 rows on extended 3-row landscape
+#DisplaySize: 22, 5 64 11.8     # 5 rows on extended 3-row landscape (default)
+#DisplaySize: 22, 6 66  9.8     # 6 rows on extended 3-row landscape
+#DisplaySize: 22, 5 64 16.2     # 5 rows on extended 4-row landscape
+#DisplaySize: 22, 6 69 13.4     # 6 rows on extended 4-row landscape (default)
+#DisplaySize: 22, 7 68 11.5     # 7 rows on extended 4-row landscape
+#DisplaySize: 22, 8 66 10.1     # 8 rows on extended 4-row landscape
+DisplayExpansionZone: 008 009	# A full-width strip to be replicated when stretching
+
+# -------------------------------------------------------------------------------------
+# KEYBOARD LAYOUT
+# -------------------------------------------------------------------------------------
+
+# NOTE: the 2nd macro on each line ALWAYS assumes SHIFT is pressed.
+# A key command uses either:
+#   Key:  button_num ...  # uses the default [un]shifted functions of the HP42S button
+#   Key:  unshifted_macro_num,shifted_macro_num ...    # uses specified macros instead
+# Clicking menus on the screen itself always uses the built-in buttons 1-6 
+
+# The top right row in landscape skins needs 16 additional pixels of space for the
+# animation so move all buttons down by 16 pixels :-/
+
+# Throughout this skin family, a given function could be either shifted or unshifted
+# For commonality across the family, I used direct map macros where possible.
+# e.g. CUSTOM (65), LASTx (74), R↑ (78), %CH (58).  DISP & R/S can't be direct macros.
+
+# To tailor the hidden HP & ⇧HP buttons, search for "# HP" and make your edits.
+
+# ROW 1  ⇧⇧⇧  <-Sense_Rectangle->  <-Icon_Rectangle-->  Pressed_TL  Button___⇧Button
+Key: 038,039  0008,0278,0176,0176  0008,0278,0176,0176  0008,0294   # ∑+      ∑-
+Key: 040,041  0184,0278,0176,0176  0184,0278,0176,0176  0184,0294   # 1/X     Y^X
+Key: 042,043  0360,0278,0176,0176  0360,0278,0176,0176  0360,0294   # SQRT    X^2
+Key: 044,045  0536,0278,0176,0176  0536,0278,0176,0176  0536,0294   # LOG     10^X
+Key: 046,047  0712,0278,0176,0176  0712,0278,0176,0176  0712,0294   # LN      E^X
+Key: 048,049  0888,0278,0176,0176  0888,0278,0176,0176  0888,0294   # XEQ     GTO
+# ROW 2  ⇧⇧⇧  <-Sense_Rectangle->  <-Icon_Rectangle-->  Pressed_TL  Button___⇧Button
+Key: 007,007  0008,0454,0176,0176  0008,0454,0176,0176  0008,0470   # STO     COMPLEX
+Key: 008,008  0184,0454,0176,0176  0184,0454,0176,0176  0184,0470   # RCL     %
+Key: 009,009  0360,0454,0176,0176  0360,0454,0176,0176  0360,0470   # R↓      π
+Key: 010,010  0536,0454,0176,0176  0536,0454,0176,0176  0536,0470   # SIN     ASIN
+Key: 011,011  0712,0454,0176,0176  0712,0454,0176,0176  0712,0470   # COS     ACOS
+Key: 012,012  0888,0454,0176,0176  0888,0454,0176,0176  0888,0470   # TAN     ATAN
+# ROW 3  ⇧⇧⇧  <-Sense_Rectangle->  <-Icon_Rectangle-->  Pressed_TL  Button___⇧Button
+Key: 013,013  0184,0630,0176,0176  0184,0630,0176,0176  0184,0646   # ENTER-R ALPHA
+Key: 013,117  0008,0630,0176,0176  0008,0630,0176,0176  0008,0646   # ENTER-L .POLY
+Key: 014,074  0360,0630,0176,0176  0360,0630,0176,0176  0360,0646   # X<>Y    LASTx
+Key: 015,015  0536,0630,0176,0176  0536,0630,0176,0176  0536,0646   # +/-     MODES
+Key: 016,016  0712,0630,0176,0176  0712,0630,0176,0176  0712,0646   # E       DISP
+Key: 017,017  0888,0630,0176,0176  0888,0630,0176,0176  0888,0646   # DELETE  CLEAR
+# ROW 4  ⇧⇧⇧  <-Sense_Rectangle->  <-Icon_Rectangle-->  Pressed_TL  Button___⇧Button
+Key: 018,018  0006,0806,0212,0176  0006,0806,0212,0176  0006,0822   # UP      BST
+Key: 019,019  0218,0806,0212,0176  0218,0806,0212,0176  0218,0822   # 7       SOLVER
+Key: 020,020  0430,0806,0212,0176  0430,0806,0212,0176  0430,0822   # 8       ∫f(x)
+Key: 021,021  0642,0806,0212,0176  0642,0806,0212,0176  0642,0822   # 9       MATRIX
+Key: 022,022  0854,0806,0212,0176  0854,0806,0212,0176  0854,0822   # /       STAT
+# ROW 5  ⇧⇧⇧  <-Sense_Rectangle->  <-Icon_Rectangle-->  Pressed_TL  Button___⇧Button
+Key: 023,023  0006,0982,0212,0176  0006,0982,0212,0176  0006,0998   # DOWN    SST
+Key: 024,024  0218,0982,0212,0176  0218,0982,0212,0176  0218,0998   # 4       BASE
+Key: 025,025  0430,0982,0212,0176  0430,0982,0212,0176  0430,0998   # 5       CONVERT
+Key: 026,026  0642,0982,0212,0176  0642,0982,0212,0176  0642,0998   # 6       FLAGS
+Key: 027,027  0854,0982,0212,0176  0854,0982,0212,0176  0854,0998   # x       PROB
+# ROW 6  ⇧⇧⇧  <-Sense_Rectangle->  <-Icon_Rectangle-->  Pressed_TL  Button___⇧Button
+Key: 028,028  0006,1158,0212,0176  0006,1158,0212,0176  0006,1174   # SHIFT   SHIFT
+Key: 029,029  0218,1158,0212,0176  0218,1158,0212,0176  0218,1174   # 1       ASSIGN
+Key: 030,065  0430,1158,0212,0176  0430,1158,0212,0176  0430,1174   # 2       CUSTOM
+Key: 031,031  0642,1158,0212,0176  0642,1158,0212,0176  0642,1174   # 3       PGM.FCN
+Key: 032,032  0854,1158,0212,0176  0854,1158,0212,0176  0854,1174   # -       PRINT
+# ROW 7  ⇧⇧⇧  <-Sense_Rectangle->  <-Icon_Rectangle-->  Pressed_TL  Button___⇧Button 
+Key: 033,122  0006,1334,0212,0176  0006,1334,0212,0176  0006,1350   # EXIT    TVM
+Key: 034,110  0218,1334,0212,0176  0218,1334,0212,0176  0218,1350   # 0       .CONST
+Key: 035,035  0430,1334,0212,0176  0430,1334,0212,0176  0430,1350   # .       SHOW
+Key: 036,036  0642,1334,0212,0176  0642,1334,0212,0176  0642,1350   # R/S     PRGM
+Key: 037,037  0854,1334,0212,0176  0854,1334,0212,0176  0854,1350   # +       CATALOG
+# HP     ⇧⇧⇧  <-Sense_Rectangle->  <-Icon_Rectangle-->  Pressed_TL  Button___⇧Button 
+Key: 081,114  0648,1510,0416,0128  0688,1510,0320,0100  0688,1525   # VIEW    .FIX02
+
+# -------------------------------------------------------------------------------------
+# MACRO DEFINITIONS (COMMON TO ALL SKINS)
+# -------------------------------------------------------------------------------------
+
+# HP42S Key codes for use in Macro sequences 
+# e.g. COS is the key code sequence: 11
+# e.g. LASTx is the key code sequence: 28 14 (i.e. shift & X<>Y)
+#--------------------|--------------|--------------|-------------|--------------|----------|
+#      +0            | +1           | +2           | +3          | +4           | +5       |
+#--------------------|--------------|--------------|-------------|--------------|----------|
+# 01:  ∑+    ∑-      | 1/x  y^x     | SQRT x²      | LOG 10^x    | LN   e^x     | XEQ GTO  |
+# 07:  STO   COMPLEX | RCL  %       | R↓   π       | SIN ASIN    | COS  ACOS    | TAN ATAN |
+# 13:  ENTER ALPHA   | x<>y LASTx   | +/-  MODES   | E   DISP    | BACK CLEAR   |          |
+# 18:  UP    BST     | 7    SOLVER  | 8    ∫f(x)   | 9   MATRIX  | /    STAT    |          |
+# 23:  DOWN  SST     | 4    BASE    | 5    CONVERT | 6   FLAGS   | X    STAT    |          |
+# 28:  SHIFT         | 1    ASSIGN  | 2    CUSTOM  | 3   PGM.FCN | -    PRINT   |          |
+# 33:  EXIT  OFF     | 0    TOP.FCN | .    SHOW    | R/S PRGM    | +    CATALOG |          |
+#--------------------|--------------|--------------|-------------|--------------|----------|
+
+# Notes about Macros:
+# - A Macro for a shifted button in the Keyboard Layout section assumes Shift is pressed 
+#   i.e. if you need LASTx as a shifted function then the macro is 14, not 28 14. Similarly,
+#   any user macro assigned to a shifted button needs to expect that shift has been pressed.
+# - Certain functions and all programs can be accessed directly instead of via key code 
+#   sequences involving XEQ and lengthy ALPHA menu interactions. Such macros are insensitive 
+#   to the state of Shift and MUST be a length of ONE.
+# - Functions not on the HP42S keyboard can be accessed directly using quotes e.g. "GAMMA".
+# - Functions on the HP42S keyboard top row can be accessed directly using quotes e.g. "∑-".
+# - Programs can be accessed directly using back quotes e.g. `MYPROG`.
+# - When creating a macro sequence between 1→63 key codes involving any top row keys you
+#   can't trust key codes 1→ 6 because IF a menu was showing they'll do the menu selections.
+#   To fix that, first invoke TOP.FCN via 28 34 and then use key codes 1→6. When the macro 
+#   is finished it'll have dismissed that original menu as an undesirable side effect.  
+# - A macro of length >1 can't be cleanly NULLed when you press and hold the button. When 
+#   you do that the macro is immediately started and only the LAST key code will be held and 
+#   canceled when NULL appears i.e. damage was done :-/. You can avoid that by implementing 
+#   the macro as a program and changing the macro to `prog_name` (which is a length of 1). 
+#   However, this "pollutes" the user program and variable space with potentially many skin  
+#   artifacts that the user would rather not see or have to deal with.
+# - All macros not involved in numeric entry in this skin are NULLable i.e. they're programs
+
+# ALL Direct map Macros below (those except 83→94) work irrespective of the state of SHIFT
+
+# FREE42 Top Row Buttons:
+Macro: 038  "Σ+" '∑'     #   ⌥w
+Macro: 039  "Σ-"         #  ⇧⌥w
+Macro: 040  "1/X"        #   ⌥i
+Macro: 041  "Y^X" '↑'    #   ⌥y
+Macro: 042  "SQRT" '√'   #   ⌥r
+Macro: 043  "X^2"        #   ⌥2
+Macro: 044  "LOG"        #   ⌥l
+Macro: 045  "10^X"       #   ⌥a (antilog)
+Macro: 046  "LN"         #   ⌥n (natural log)
+Macro: 047  "E^X"        #   ⌥e
+Macro: 048  "XEQ"        #    TAB
+Macro: 049  "GTO"        #   ⇧TAB
+
+# PLUS42-Only Buttons:
+Macro: 050  "DIRS"       #    \
+Macro: 051  "DIR.FCN"    #   ⇧\
+Macro: 052  "UNITS"      #    ;
+Macro: 053  "UNIT.FCN"   #   ⇧;
+Macro: 054  "PLOT.M"     #     
+Macro: 055  "SST^"       #   ⌃▼ or ⌃▲
+Macro: 056  "EQN"        #    q
+Macro: 057  "EQN.FCN"    #   ⇧q 
+
+# Direct Map Macros:
+Macro: 058  "%CH"        #   ⌥p
+Macro: 059  "ACOSH"      # ⌃⇧⌥c
+Macro: 060  "ASINH"      # ⌃⇧⌥s
+Macro: 061  "ATANH"      # ⌃⇧⌥t
+Macro: 062  "CLST"       # ⇧⌥BS,  ⌥FwdDelete
+Macro: 063  "CLX"        #  ⌥BS, ⇧⌥FwdDelete
+Macro: 064  "COSH"       #  ⌃⌥c
+Macro: 065  "CUSTOM"     #    c
+Macro: 066  "C.E^X-1"    #  ⌃⌥e
+Macro: 067  "C.LN1+X"    #  ⌃⌥n
+Macro: 068  "FACT" '!'   #   ⌥f, ⌥!, ⌥1
+Macro: 069  "GAMMA"      #   ⌥g
+Macro: 070  "HMS+"       #   ⌥h
+Macro: 071  "HMS-"       #  ⇧⌥h
+Macro: 072  "→HMS"       #  ⌃⌥h
+Macro: 073  "→HR"        # ⇧⌃⌥h
+Macro: 074  "LASTX"      #    l
+Macro: 075  "MOD"        #   ⌥m, ⌥/
+Macro: 076  "NULL"       # For intentionally voiding a hot-key - also clears Shift
+Macro: 077  "PI"         #    o PI (π → circles)
+Macro: 078  "R^"         #   ⇧▶︎
+Macro: 079  "SINH"       #  ⌃⌥s
+Macro: 080  "TANH"       #  ⌃⌥t
+Macro: 081  "VIEW"       #    v
+Macro: 082  "X<>"        #   ⇧◀︎
+
+# Regular Macros:
+Macro: 083  16 17 16 17 16 17 16 17 16 17  16 15 29 25  # femto (x10⁻¹⁵)  f
+Macro: 084  16 17 16 17 16 17 16 17 16 17  16 15 29 30  # pico  (x10⁻¹²)  p
+Macro: 085  16 17 16 17 16 17 16 17 16 17  16 15 21     # nano  (x10⁻⁹)   n, N
+Macro: 086  16 17 16 17 16 17 16 17 16 17  16 15 26     # micro (x10⁻⁶)   u, U
+Macro: 087  16 17 16 17 16 17 16 17 16 17  16 15 31     # milli (x10⁻³)   m
+Macro: 088  16 17 16 17 16 17 16 17 16 17  16 31        # kilo  (x10³)    k, K
+Macro: 089  16 17 16 17 16 17 16 17 16 17  16 26        # mega  (x10⁶)    M
+Macro: 090  16 17 16 17 16 17 16 17 16 17  16 21        # giga  (x10⁹)    G
+Macro: 091  16 17 16 17 16 17 16 17 16 17  16 29 30     # tera  (x10¹²)   T
+Macro: 092  16 17 16 17 16 17 16 17 16 17  16 29 25     # Peta  (x10¹⁵)   P
+Macro: 093  28 16        # DISP  d   (a button) (can't be a direct map macro)
+Macro: 094  28 36        #   ⌥z  R/S (a button) (can't be a direct map macro)
+
+# Button Programs:
+Macro: 095  `.X↑3`       #   ⌥3
+Macro: 096  `.X↑4`       #   ⌥4
+Macro: 097  `.X↑5`       #   ⌥5
+Macro: 098  `.X↑6`       #   ⌥6
+Macro: 099  `.X↑7`       #   ⌥7
+Macro: 100  `.X↑8`       #   ⌥8
+Macro: 101  `.X↑9`       #   ⌥9
+Macro: 102  `.3√X`       #  ⇧⌥3
+Macro: 103  `.4√X`       #  ⇧⌥4
+Macro: 104  `.5√X`       #  ⇧⌥5
+Macro: 105  `.6√X`       #  ⇧⌥6
+Macro: 106  `.7√X`       #  ⇧⌥7
+Macro: 107  `.8√X`       #  ⇧⌥8
+Macro: 108  `.9√X`       #  ⇧⌥9
+Macro: 109  `.2↑X`       #  ⇧⌥b
+Macro: 110  `.CONST`     #   ⇧o
+Macro: 111  `.dB`        #   ⌥d  20log(x)
+Macro: 112  `.dB-1`      #  ⇧⌥d  10↑(x/20)
+Macro: 113  `.E↑iX`      #  ⇧⌥e 
+Macro: 114  `.FIX02`     #   ⇧h (⇧HP button) Toggle current DISPLAY with FIX 02
+Macro: 115  `.i`         #    i,j → √-1
+Macro: 116  `.LOG2`      #   ⌥b  (binary log)
+Macro: 117  `.POLY`      #    y  formula solutions to quadratic, cubic & quartic equations 
+Macro: 118  `.RDS`       #  ⇧⌥v  √(y²-x²)
+Macro: 119  `.RDSdB`     # ⇧⌃⌥v  dB(RDS(dB⁻¹(y), dB⁻¹(x))
+Macro: 120  `.RSS`       #   ⌥v  √(y²+x²)
+Macro: 121  `.RSSdB`     #  ⌃⌥v  dB(RSS(dB⁻¹(y), dB⁻¹(x))
+Macro: 122  `TVM`        #    w  (wealth) Runs TVM prog in Free42
+
+# -HP- Button - customize to whatever you want :-)
+#Macro: 123  `.HP`        #    h ( HP button)
+#Macro: 124  `.↑HP`       #   ⇧h (⇧HP button)
+
+# -------------------------------------------------------------------------------------
+# EVERYTHING BELOW IS ONLY FOR DESKTOP VERSIONS OR MOBILES CONNECTED TO A KEYBOARD
+# -------------------------------------------------------------------------------------
+# PRIMARY CALCULATOR BUTTON DEFINITIONS (that are different to the default keymap)
+# All shifted functions are derived from the KEYBOARD LAYOUT section (above)
+# -------------------------------------------------------------------------------------
+
+MapKey:         Alt      w :    038  #      ⌥w → ∑+
+MapKey:         Alt      i :    040  #      ⌥i → 1/x
+MapKey:         Alt      r :    042  #      ⌥r → √x
+MapKey:         Alt      l :    044  #      ⌥l → LOG
+MapKey:         Alt      n :    046  #      ⌥n → LN
+MapKey:                TAB :    048  #     TAB → XEQ
+MapKey:        Ctrl      r :    008  #      ^r → RCL (use while in ALPHA mode)
+MapKey:        Ctrl      s :    007  #      ^s → STO (use while in ALPHA mode)
+MapKey:                  s :    007  #       s → STO
+MapKey:              RIGHT :    009  #       ▶︎ → R↓
+MapKey:         Alt   DOWN :    009  #      ⌥▼ → R↓
+MapKey:         Alt      s :    010  #      ⌥s → SIN
+MapKey:         Alt      c :    011  #      ⌥c → COS
+MapKey:         Alt      t :    012  #      ⌥t → TAN
+MapKey:         Alt  ENTER :    117  #     ⌥CR → POLY
+MapKey:              SPACE :    013  #   space → ENTER
+MapKey:         Alt  SPACE :    117  #  ⌥space → POLY
+MapKey:               LEFT :    014  #       ◀︎ → x<>y
+MapKey:                  = :    015  #       = → +/-
+MapKey:             DELETE :    017  #     DEL → BS
+MapKey:         Alt      z :    036  #      ⌥z → R/S
+MapKey:                  h :    081  #       h → VIEW (HP logo button)
+
+#            MAC NUMERIC PAD (top two rows)      
+#       +---------+---------+---------+---------+   - In the numeric pad there are 
+# Label |   F16   |   F17   |   F18   |   F19   |     no exceptions for ⇧8→* or the 
+#       |         |         |         |         |     normally impossible ⇧+ and ⇧*
+#  ⇧Key |  ⇧Skin  |  ⇧Skin  |  ⇧Skin  |  ⇧Skin  |     seen in the main keyboard area
+#   Key |   STO   |   RCL   |  LASTx  | BKSPACE |   
+#       +---------+---------+---------+---------+   - If your keyboard has NumLock:
+# Label |  clear  |    =    |    /    |    *    |      NumLock → +/-
+#       |         |         |         |         |     ⇧NumLock → ⇧Skin
+#  ⇧Key |  ⇧Skin  |  ⇧Skin  |  ⇧Skin  |  ⇧Skin  |   
+#   Key |    E    |   +/-   |    /    |    *    |   - GtkKey, DroidKey & WinKey support 
+#       +---------+---------+---------+---------+     binding Num_Lock - MapKey does not
+
+MapKey:                     F16 :    007  #       F16 → STO
+MapKey:                     F17 :    008  #       F17 → RCL
+MapKey:                     F18 :    074  #       F18 → LASTx
+MapKey:    Shift            F18 :    114  #      ⇧F18 → .FIX02 (HP Skins only)
+MapKey:                     F19 :    017  #       F19 → BACKSPACE
+MapKey:              Alt    F19 :    063  #      ⌥F19 → CLx  
+MapKey:        Shift Alt    F19 :    062  #      ⇧F19 → CLSTK
+MapKey:                   CLEAR :    016  #     clear → E
+# MapKey does not map Num_Lock  :-(
+GtkKey:                Num_Lock :    015  #   NumLock → +/-
+GtkKey:    Shift       Num_Lock : 28 015  #  ⇧NumLock → MODES
+DroidKey:              NUM_LOCK :    015  #   NumLock → +/-
+DroidKey:  Shift       NUM_LOCK : 28 015  #  ⇧NumLock → MODES
+WinKey:                     144 :    015  #   NumLock → +/-
+WinKey:    Shift            144 : 28 015  #  ⇧NumLock → MODES
+
+# -------------------------------------------------------------------------------------
+# HOT KEYS (common to ALL skins, needs to appear AFTER the KEYBOARD MAPPINGS).
+# Must use native HP42S macros for any functions on a real HP42S keyboard
+# -------------------------------------------------------------------------------------
+
+# Note that Free42 uses the FIRST (not last) Key definition it finds.
+# Main Keys:
+#   Defined above: aA cC dD eE hH oO qQ rR sS xX zZ
+#   Defined below: \| ;: `~ [ ] bB d fF gG i j kK lL mM nN pP tT uU vV wW yY F7
+#   Now available: I J zZ F8-12
+# Alt Keys:
+#   Defined above: bB cC iI lL nN sS tT yY zZ 2
+#   Defined below: a dD e f g hH m p vV wW 1→9 / \ ↑ ↓ !
+#   Now available: E F G jJ kK M oO P qQ uU xX
+
+# SCREEN MENUS: F1-6 (from keymap.txt) or ^1-^6 (below)
+MapKey:          Ctrl             1 :    001  #    ^1 → Menu1,  ⇧^1 → ⇧Menu1
+MapKey:          Ctrl             2 :    002  #    ^2 → Menu2,  ⇧^2 → ⇧Menu2
+MapKey:          Ctrl             3 :    003  #    ^3 → Menu3,  ⇧^3 → ⇧Menu3
+MapKey:          Ctrl             4 :    004  #    ^4 → Menu4,  ⇧^4 → ⇧Menu4
+MapKey:          Ctrl             5 :    005  #    ^5 → Menu5,  ⇧^5 → ⇧Menu5
+MapKey:          Ctrl             6 :    006  #    ^6 → Menu6,  ⇧^6 → ⇧Menu6
+
+# METRIC NOTATION KEY MAPPINGS:
+MapKey:                           f :    083  #     f → f (femto: x10⁻¹⁵)
+MapKey:                           p :    084  #     p → p (pico:  x10⁻¹²)
+MapKey:                           n :    085  #     n → n (nano:  x10⁻⁹)
+MapKey:    Shift                  n :    085  #    ⇧n → n (nano:  x10⁻⁹) (void default hot-key)
+MapKey:                           u :    086  #     u → µ (micro: x10⁻⁶)
+MapKey:                           m :    087  #     m → m (milli: x10⁻³)
+MapKey:                           k :    088  #     k → k (kilo:  x10³)
+MapKey:    Shift                  k :    088  #    ⇧k → k (kilo:  x10³)
+MapKey:    Shift                  m :    089  #    ⇧m → M (Mega:  x10⁶)
+MapKey:                           g :    090  #     g → g (Giga:  x10⁹)
+MapKey:    Shift                  g :    090  #    ⇧g → G (Giga:  x10⁹)
+MapKey:                           t :    091  #     t → t (Tera:  x10¹²)
+MapKey:    Shift                  t :    091  #    ⇧t → T (Tera:  x10¹²)
+MapKey:    Shift                  p :    092  #    ⇧p → P (Peta:  x10¹⁵)
+
+MapKey:               Alt         ! :    068  #    ⌥! → x!
+MapKey:               Alt         1 :    068  #    ⌥1 → x!   ⇧⌥1 → x! (US keyboard)
+MapKey:               Alt         2 :    043  #    ⌥2 → x²
+MapKey:               Alt         3 :    095  #    ⌥3 → x³
+MapKey:               Alt         4 :    096  #    ⌥4 → x⁴
+MapKey:               Alt         5 :    097  #    ⌥5 → x⁵
+MapKey:               Alt         6 :    098  #    ⌥6 → x⁶
+MapKey:               Alt         7 :    099  #    ⌥7 → x⁷
+MapKey:               Alt         8 :    100  #    ⌥8 → x⁸
+MapKey:               Alt         9 :    101  #    ⌥9 → x⁹
+MapKey:    Shift      Alt         3 :    102  #   ⇧⌥3 → ³√x
+MapKey:    Shift      Alt         4 :    103  #   ⇧⌥4 → ⁴√x
+MapKey:    Shift      Alt         5 :    104  #   ⇧⌥5 → ⁵√x
+MapKey:    Shift      Alt         6 :    105  #   ⇧⌥6 → ⁶√x
+MapKey:    Shift      Alt         7 :    106  #   ⇧⌥7 → ⁷√x
+MapKey:    Shift      Alt         8 :    107  #   ⇧⌥8 → ⁸√x
+MapKey:    Shift      Alt         9 :    108  #   ⇧⌥9 → ⁹√x
+MapKey:               Alt BACKSPACE :    063  #   ⌥BS → CLx
+MapKey:    Shift      Alt BACKSPACE :    062  #  ⇧⌥BS → CLST
+MapKey:               Alt    DELETE :    063  #  ⌥DEL → CLx
+MapKey:    Shift      Alt    DELETE :    062  # ⇧⌥DEL → CLST
+MapKey:          Ctrl          DOWN :    055  #    ⌃▼ → SST   SST  emulating Flag 64 Clr
+MapKey:    Shift Ctrl          DOWN :    055  #   ⇧⌃▼ → SST   SST  emulating Flag 64 Set
+MapKey:          Ctrl Alt      DOWN :    055  #   ⌥⌃▼ → SST↑  SST↑ emulating Flag 64 Clr
+MapKey:    Shift Ctrl Alt      DOWN :    055  #  ⇧⌥⌃▼ → SST↑  SST↑ emulating Flag 64 Set
+MapKey:          Ctrl Alt        UP :    055  #   ⌥⌃▲ → SST↑  SST↑ emulating Flag 64 Clr
+MapKey:    Shift Ctrl Alt        UP :    055  #  ⇧⌥⌃▲ → SST↑  SST↑ emulating Flag 64 Set
+MapKey:               Alt        UP :    078  #    ⌥▲ → R↑
+MapKey:               Alt     RIGHT :    078  #    ⌥▶︎ → R↑
+MapKey:               Alt      LEFT :    082  #    ⌥◀︎ → x<>
+MapKey:                           " : 28 013  #     " → ALPHA
+MapKey:               Alt         / :    075  #    ⌥/ → MOD
+MapKey:                           \ :    050  #     \ → DIR    
+MapKey:    Shift                  \ :    051  #    ⇧\ → DIR.FCN
+MapKey:                           ; :    052  #     ; → UNIT    
+MapKey:    Shift                  ; :    053  #    ⇧; → UNIT.FCN
+MapKey:                           ' : 28 015  #     ' → MODES
+MapKey:                           ` : 28 031  #     ` → PGM.FCN
+MapKey:    Shift                  ` : 28 036  #    ⇧` → PGM
+MapKey:                           [ : 28 021  #     [ → MATRIX
+MapKey:                           ] : 28 020  #     ] → ∫f(x)
+MapKey:                           a :    037  #     a → +
+MapKey:               Alt         a :    045  #    ⌥a → 10^x
+MapKey:                           b : 28 024  #     b → BASE
+MapKey:    Shift                  b : 28 024  #    ⇧b → BASE
+MapKey:               Alt         b :    116  #    ⌥b → LOG2
+MapKey:    Shift      Alt         b :    109  #   ⇧⌥b → 2^X 
+MapKey:                           c :    065  #     c → CUSTOM
+MapKey:    Shift                  c : 28 029  #    ⇧c → ASSIGN
+MapKey:          Ctrl Alt         c :    064  #   ^⌥c →  COSH
+MapKey:    Shift Ctrl Alt         c :    059  #  ⇧^⌥c → ACOSH
+MapKey:                           d : 28 016  #     d → DISP (must be the HP macro)
+MapKey:    Shift                  d : 28 015  #    ⇧d → MODES
+MapKey:               Alt         d :    111  #    ⌥d → dB  
+MapKey:    Shift      Alt         d :    112  #   ⇧⌥d → dB⁻¹
+MapKey:               Alt         e :    047  #    ⌥e → e^x
+MapKey:    Shift      Alt         e :    113  #   ⇧⌥e → e^ix
+MapKey:          Ctrl Alt         e :    066  #   ^⌥e → e^x - 1
+MapKey:    Shift                  f : 28 026  #    ⇧f → FLAGS (Note: f=femto)
+MapKey:               Alt         f :    068  #    ⌥f → x!
+MapKey:               Alt         g :    069  #    ⌥g → GAMMA
+MapKey:               Alt         h :    070  #    ⌥h → HMS+
+MapKey:    Shift      Alt         h :    071  #   ⇧⌥h → HMS-
+MapKey:          Ctrl Alt         h :    072  #   ⌃⌥h → →HMS
+MapKey:    Shift Ctrl Alt         h :    073  #  ⇧⌃⌥h → →HR
+MapKey:                           i :    115  #     i → √-1
+MapKey:                           j :    115  #     j → √-1
+MapKey:    Shift                  i : 28 007  #    ⇧i → COMPLEX
+MapKey:    Shift                  j : 28 007  #    ⇧j → COMPLEX
+MapKey:                           l :    074  #     l → LASTx
+MapKey:               Alt         m :    075  #    ⌥m → MOD
+MapKey:          Ctrl Alt         n :    067  #   ^⌥n → ln(1+x)
+MapKey:    Shift Ctrl Alt         n :    066  #  ⇧^⌥n → e^x - 1
+MapKey:                           o :    077  #     o → π ("o" → circle)
+MapKey:    Shift                  o :    110  #    ⇧o → .CONST
+MapKey:               Alt         p :    058  #    ⌥p → %CH
+MapKey:          Ctrl             p : 28 032  #    ⌃p → PRINT
+MapKey:                           q :    056  #     q → EQN    
+MapKey:    Shift                  q :    057  #    ⇧q → EQN.FCN
+MapKey:          Ctrl Alt         s :    079  #   ^⌥s →  SINH
+MapKey:    Shift Ctrl Alt         s :    060  #  ⇧^⌥s → ASINH
+MapKey:          Ctrl Alt         t :    080  #   ^⌥t →  TANH
+MapKey:    Shift Ctrl Alt         t :    061  #  ⇧^⌥t → ATANH
+MapKey:    Shift                  u :    078  #    ⇧u → R↑ (u → micro)
+MapKey:                           v :    081  #     v → VIEW
+MapKey:    Shift                  v :    081  #    ⇧v → VIEW (voids a default hot-key)
+MapKey:               Alt         v :    120  #    ⌥v → RSS
+MapKey:    Shift      Alt         v :    118  #   ⇧⌥v → RDS
+MapKey:          Ctrl Alt         v :    121  #   ^⌥v → RSSdB
+MapKey:    Shift Ctrl Alt         v :    119  #  ⇧^⌥v → RDSdB
+MapKey:                           w :    122  #     w → TVM
+MapKey:    Shift                  w :    122  #    ⇧w → TVM
+MapKey:               Alt         w :    038  #    ⌥w → ∑+
+MapKey:    Shift      Alt         w :    039  #   ⇧⌥w → ∑-
+MapKey:               Alt         + :    038  #    ⌥+ → ∑+
+MapKey:               Alt         - :    039  #    ⌥- → ∑-
+MapKey:                           x :    027  #     x → x
+MapKey:                           y :    117  #     y → POLY 
+MapKey:    Shift                  y :    117  #    ⇧y → POLY 
+MapKey:               Alt         y :    041  #    ⌥y → y^x
